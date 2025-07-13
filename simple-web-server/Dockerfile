@@ -1,12 +1,14 @@
-FROM node:alpine
+FROM python:alpine
 
 WORKDIR /app
 
-COPY package*.json /app/
 COPY src /app/src
+COPY requirements.txt /app/requirements.txt
 
-RUN npm i
+RUN pip install -r /app/requirements.txt
 
-EXPOSE ${SERVER_PORT:-3000}
+ENV SERVER_PORT=8000
 
-CMD [ "node", "." ]
+EXPOSE 8000
+
+CMD [ "python", "/app/src/main.py" ]
